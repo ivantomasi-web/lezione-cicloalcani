@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="it"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Cicloalcani: Nomenclatura, Tensione d'Anello e Conformazioni del Cicloesano — Chimica Interattiva</title>
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border-subtle: #E2E8F0;
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --font-size-base: 17px;
+      --svg-stroke-scale: 1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: var(--font-size-base);
+      line-height: 1.6;
+      color: var(--text-main);
+      background: var(--bg-page);
+      transition: padding-bottom 0.2s ease, font-size 0.15s ease;
+    }
+
+    body.editor-open { padding-bottom: 245px; }
+    body.projection-mode { --font-size-base: 20px; --svg-stroke-scale: 1.3; }
+
+    sub, sup {
+      font-size: 0.75em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+    sup { top: -0.5em; }
+    sub { bottom: -0.25em; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+    .navbar-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .navbar-nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .navbar-nav a:hover { background: #F1F5F9; color: var(--primary); }
+
+    /* Contenitore Principale */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .lesson-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 28px;
+    }
+    .lesson-badge {
+      display: inline-block;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .lesson-header h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      line-height: 1.25;
+    }
+    .lesson-meta {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin: 0;
+    }
+
+    section.lesson-section {
+      margin-bottom: 36px;
+    }
+    section.lesson-section > h2 {
+      font-size: 1.35rem;
+      margin: 0 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border-subtle);
+    }
+    .prose {
+      max-width: 72ch;
+      margin: 0 0 16px;
+    }
+
+    /* 5 Callout Semantici */
+    .callout {
+      max-width: 72ch;
+      padding: 14px 18px;
+      border-radius: 0 10px 10px 0;
+      margin: 16px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .callout-def { border-left: 4px solid #2563EB; background: #EFF6FF; }
+    .callout-rule { border-left: 4px solid #4F46E5; background: #EEF2FF; }
+    .callout-example { border-left: 4px solid #059669; background: #ECFDF5; }
+    .callout-warning { border-left: 4px solid #D97706; background: #FFFBEB; }
+    .callout-deep { border-left: 4px solid #475569; background: #F8FAFC; border-top: 1px solid #E2E8F0; border-right: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0; }
+
+    /* Griglia e Card Molecolari SVG */
+    .svg-stage {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin: 20px 0;
+    }
+    @media (min-width: 768px) {
+      .svg-stage { grid-template-columns: repeat(2, 1fr); }
+      .svg-stage.single-col { grid-template-columns: 1fr; }
+    }
+
+    .svg-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .svg-card.active-card {
+      border-color: #2563EB;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .svg-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .svg-card-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin: 0;
+    }
+    .svg-wrapper {
+      background: #FFFFFF;
+      border: 1px dashed #E2E8F0;
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    svg.chem-svg {
+      width: 100%;
+      height: auto;
+      max-height: 280px;
+      display: block;
+      user-select: none;
+    }
+    body.projection-mode svg.chem-svg line,
+    body.projection-mode svg.chem-svg path,
+    body.projection-mode svg.chem-svg polyline {
+      stroke-width: calc(2.2px * var(--svg-stroke-scale));
+    }
+    .svg-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .btn:hover { background: #F1F5F9; }
+    .btn.active { background: #2563EB; color: #FFFFFF; border-color: #2563EB; }
+    .btn-primary { background: #2563EB; color: #FFFFFF; border-color: #2563EB; }
+    .btn-primary:hover { background: #1D4ED8; }
+    .btn-sm { padding: 3px 8px; font-size: 0.78rem; }
+
+    /* Tabelle comparative */
+    .chem-table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      max-width: 72ch;
+    }
+    table.chem-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    table.chem-table th, table.chem-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+    }
+    table.chem-table th {
+      background: #F1F5F9;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    table.chem-table tr:last-child td { border-bottom: none; }
+
+    /* Quiz Interattivi */
+    .quiz-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 16px 0;
+      max-width: 72ch;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .quiz-question { font-weight: 700; margin: 0 0 12px; }
+    .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .quiz-option:hover { background: #F8FAFC; }
+    .quiz-feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .quiz-feedback.correct { display: block; background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+    .quiz-feedback.wrong { display: block; background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+
+    /* Evidenziazione Selezione Editor SVG */
+    body.editor-open svg.chem-svg [data-editable="true"] { cursor: grab; }
+    body.editor-open svg.chem-svg [data-editable="true"]:hover {
+      outline: 1.5px dashed #2563EB;
+      outline-offset: 2px;
+    }
+    svg.chem-svg .svg-selected {
+      outline: 2px solid #DC2626 !important;
+      outline-offset: 3px;
+    }
+
+    /* Dock Editor Orizzontale Ancorato in Basso */
+    .teacher-dock {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: #0F172A;
+      color: #F8FAFC;
+      border-top: 2px solid #2563EB;
+      box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.25);
+      max-height: 215px;
+      transition: max-height 0.2s ease;
+    }
+    body.editor-open .teacher-dock { display: block; }
+    .teacher-dock.collapsed { max-height: 40px; overflow: hidden; }
+
+    .dock-topbar {
+      height: 40px;
+      padding: 0 16px;
+      background: #1E293B;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border-bottom: 1px solid #334155;
+    }
+    .dock-modules {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(195px, 1fr));
+      gap: 10px;
+      padding: 10px 14px;
+      overflow-x: auto;
+      height: 175px;
+    }
+    .dock-mod {
+      background: #1E293B;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.78rem;
+    }
+    .dock-mod-title {
+      font-weight: 700;
+      color: #93C5FD;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-size: 0.72rem;
+    }
+    .dock-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+    .dock-btn {
+      background: #334155;
+      color: #F8FAFC;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      padding: 4px 7px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .dock-btn:hover { background: #475569; }
+    .dock-btn.accent { background: #2563EB; border-color: #3B82F6; }
+    .dock-btn.success { background: #059669; border-color: #10B981; }
+    .dock-btn.danger { background: #DC2626; border-color: #EF4444; }
+    .dock-input {
+      width: 100%;
+      background: #0F172A;
+      color: #F8FAFC;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      padding: 4px 6px;
+      font-size: 0.78rem;
+    }
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1px solid #FFFFFF;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    /* Stampa Pulita @media print */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        padding-bottom: 0 !important;
+        font-size: 11.5pt !important;
+      }
+      .navbar, .teacher-only, .teacher-dock, .svg-controls, .quiz-check-btn {
+        display: none !important;
+      }
+      .container { max-width: 100%; padding: 0; }
+      .callout {
+        background: #FFFFFF !important;
+        border: 1px solid #94A3B8 !important;
+        border-left-width: 4px !important;
+      }
+      .svg-stage { grid-template-columns: repeat(2, 1fr) !important; }
+      .svg-card, .quiz-item, .callout {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+    }
+  </style>
+</head>
+<body class="">
+
+  <!-- NAVBAR STICKY -->
+  <header class="navbar">
+    <div class="navbar-brand">🧪 I Cicloalcani</div>
+    <nav class="navbar-nav" aria-label="Indice della lezione">
+      <a href="#sec-1">1. Struttura e IUPAC</a>
+      <a href="#sec-2">2. Tensione d'Anello</a>
+      <a href="#sec-3">3. Isomeria cis/trans</a>
+      <a href="#sec-4">4. Conformazioni Sedia</a>
+      <a href="#sec-5">5. Cicloesani Sostituiti</a>
+      <a href="#sec-6">6. Verifica Interattiva</a>
+    </nav>
+    
+  </header>
+
+  <!-- CONTENUTO DIDATTICO -->
+  <main class="container">
+    <div class="lesson-header">
+      <span class="lesson-badge">Classe 4ª / 5ª Secondaria di II Grado · Chimica Organica</span>
+      <h1>I Cicloalcani: Nomenclatura, Tensione d'Anello e Conformazioni del Cicloesano</h1>
+      <p class="lesson-meta"><strong>Obiettivi:</strong> assegnare il nome IUPAC ai cicloalcani sostituiti; spiegare l'andamento della tensione d'anello da C<sub>3</sub> a C<sub>6</sub>; distinguere isomeri configurazionali <em>cis/trans</em> e conformeri; analizzare l'equilibrio assiale/equatoriale nei cicloesani monosostituiti e disostituiti. • <strong>Prerequisiti:</strong> ibridazione sp<sup>3</sup>, alcani lineari e ramificati, analisi conformazionale dell'etano e del butano.</p>
+    </div>
+
+    <!-- SEZIONE 1 -->
+    <section id="sec-1" class="lesson-section">
+      <h2>1. Struttura Generale e Nomenclatura IUPAC dei Cicloalcani</h2>
+      <p class="prose">I <strong>cicloalcani</strong> sono idrocarburi saturi monociclici nei quali gli atomi di carbonio ibridati sp<sup>3</sup> formano un anello chiuso. La chiusura di una catena aperta comporta la perdita di due atomi di idrogeno alle estremità, portando alla formula generale <strong>C<sub>n</sub>H<sub>2n</sub></strong> (con n ≥ 3).</p>
+
+      <div class="callout callout-def">
+        <div class="callout-title">📘 Definizione — Formula Generale e Grado di Insaturazione</div>
+        <div>I cicloalcani non sostituiti hanno formula molecolare <strong>C<sub>n</sub>H<sub>2n</sub></strong>: sono quindi <strong>isomeri costituzionali degli alcheni</strong> aciclici con lo stesso numero di atomi di carbonio, pur avendo solo legami singoli σ C–C e C–H.</div>
+      </div>
+
+      <div class="callout callout-rule">
+        <div class="callout-title">📐 Regole IUPAC per i Cicloalcani Sostituiti</div>
+        <div>
+          <ol style="margin:6px 0 0; padding-left:20px;">
+            <li><strong>Anello vs catena aperta:</strong> l'anello è la struttura principale (prefisso <em>ciclo-</em> + nome dell'alcano), a meno che una catena laterale non contenga un numero maggiore di atomi di carbonio (es. <em>1-ciclobutilpentano</em>).</li>
+            <li><strong>Cicloalcano monosostituito:</strong> il sostituente occupa implicitamente la posizione 1 e il numero non si scrive (es. <em>metilcicloesano</em>, <em>bromociclopentano</em>).</li>
+            <li><strong>Cicloalcano polisostituito:</strong> numera l'anello in senso orario o antiorario in modo da ottenere la <strong>serie di locanti più bassa</strong> al primo punto di differenza.</li>
+            <li><strong>Parità numerica:</strong> se due versi danno la stessa identica sequenza di numeri, assegna il locante minore al sostituente che viene prima in <strong>ordine alfabetico</strong> (ignorando i prefissi moltiplicativi <em>di-</em>, <em>tri-</em>, <em>sec-</em>, <em>terz-</em>, ma considerando <em>iso-</em> e <em>ciclo-</em>).</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="svg-stage single-col">
+        <div class="svg-card">
+          <div class="svg-card-header">
+            <h3 class="svg-card-title">Figura 1 — Confronto Numerazione IUPAC: 1-cloro-2-metil-4-propilciclopentano</h3>
+            <button type="button" class="btn btn-sm" data-export-png="">📥 PNG 300 DPI</button>
+          </div>
+          <div class="svg-wrapper">
+            <svg id="fig-01-nomenclatura-cicloalcani" class="chem-svg" viewBox="0 0 640 260" role="img" aria-label="Confronto tra numerazione errata e corretta del 1-cloro-2-metil-4-propilciclopentano">
+              <defs>
+                <marker id="arrow-rxn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#111827"></path>
+                </marker>
+                <marker id="arrow-eq-top" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 5 L 9 5 L 5 1.5 z" fill="#111827"></path>
+                </marker>
+                <marker id="arrow-eq-bot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 5 L 9 5 L 5 8.5 z" fill="#111827"></path>
+                </marker>
+                <marker id="arrow-full" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"></path>
+                </marker>
+                <marker id="arrow-half" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M 0 5 L 9 5 L 4.5 1.5 z" fill="#DC2626"></path>
+                </marker>
+              </defs>
+
+              <g class="layer-chain" style="display:none;">
+                <polygon points="150.0,82.0 185.6,107.9 172.0,149.8 128.0,149.8 114.4,107.9" fill="none" stroke="#2563EB" stroke-width="14" stroke-linejoin="round" opacity="0.22"></polygon>
+                <polygon points="460.0,82.0 495.6,107.9 482.0,149.8 438.0,149.8 424.4,107.9" fill="none" stroke="#2563EB" stroke-width="14" stroke-linejoin="round" opacity="0.22"></polygon>
+              </g>
+              <g class="layer-substituents" style="display:none;">
+                <circle cx="150.0" cy="42.0" r="14" fill="#D97706" opacity="0.22"></circle>
+                <circle cx="72.0" cy="94.0" r="16" fill="#D97706" opacity="0.22"></circle>
+                <polyline points="172.0,149.8 198.0,178.0 235.0,166.0 261.0,194.0" fill="none" stroke="#D97706" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="0.22"></polyline>
+                <circle cx="460.0" cy="42.0" r="14" fill="#D97706" opacity="0.22"></circle>
+                <circle cx="382.0" cy="94.0" r="16" fill="#D97706" opacity="0.22"></circle>
+                <polyline points="482.0,149.8 508.0,178.0 545.0,166.0 571.0,194.0" fill="none" stroke="#D97706" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="0.22"></polyline>
+              </g>
+
+              <g class="layer-backbone">
+                <line x1="320" y1="32" x2="320" y2="228" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5,5"></line>
+
+                <text x="160" y="34" fill="#DC2626" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle" class="" transform="translate(-43.6, -11.1)">✗ SBAGLIATO (Alfabetico ignorato)</text>
+                <polygon points="150.0,82.0 185.6,107.9 172.0,149.8 128.0,149.8 114.4,107.9" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"></polygon>
+                <line x1="150.0" y1="82.0" x2="150.0" y2="56.0" stroke="#111827" stroke-width="2.2" stroke-linecap="round"></line>
+                <text x="150.0" y="42.0" fill="#16A34A" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">Cl</text>
+                <line x1="114.4" y1="107.9" x2="90.0" y2="99.5" stroke="#111827" stroke-width="2.2" stroke-linecap="round"></line>
+                <text x="72.0" y="94.0" fill="#111827" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">H<tspan baseline-shift="sub" font-size="75%">3</tspan>C</text>
+                <polyline points="172.0,149.8 198.0,178.0 235.0,166.0 261.0,194.0" fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <text x="160" y="224" fill="#DC2626" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" text-anchor="middle">2-cloro-1-metil-4-propilciclopentano</text>
+
+                <text x="480" y="34" fill="#16A34A" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">✓ CORRETTO (Serie 1,2,4 + Alfabetico)</text>
+                <polygon points="460.0,82.0 495.6,107.9 482.0,149.8 438.0,149.8 424.4,107.9" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"></polygon>
+                <line x1="460.0" y1="82.0" x2="460.0" y2="56.0" stroke="#111827" stroke-width="2.2" stroke-linecap="round"></line>
+                <text x="460.0" y="42.0" fill="#16A34A" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">Cl</text>
+                <line x1="424.4" y1="107.9" x2="400.0" y2="99.5" stroke="#111827" stroke-width="2.2" stroke-linecap="round"></line>
+                <text x="382.0" y="94.0" fill="#111827" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">H<tspan baseline-shift="sub" font-size="75%">3</tspan>C</text>
+                <polyline points="482.0,149.8 508.0,178.0 545.0,166.0 571.0,194.0" fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <text x="480" y="224" fill="#16A34A" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">1-cloro-2-metil-4-propilciclopentano</text>
+              </g>
+
+              <g class="layer-numbering" style="display:none;">
+                <text x="150.0" y="99.0" fill="#DC2626" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">2</text>
+                <text x="128.0" y="113.0" fill="#DC2626" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">1</text>
+                <text x="135.0" y="139.0" fill="#DC2626" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">5</text>
+                <text x="164.0" y="139.0" fill="#DC2626" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">4</text>
+                <text x="171.0" y="113.0" fill="#DC2626" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">3</text>
+
+                <text x="460.0" y="99.0" fill="#4F46E5" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">1</text>
+                <text x="438.0" y="113.0" fill="#4F46E5" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">2</text>
+                <text x="445.0" y="139.0" fill="#4F46E5" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">3</text>
+                <text x="474.0" y="139.0" fill="#4F46E5" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">4</text>
+                <text x="481.0" y="113.0" fill="#4F46E5" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">5</text>
+              </g>
+              <g class="layer-stereo" style="display:none;"></g>
+              <g class="layer-mechanism"></g>
+            </svg>
+          </div>
+          <div class="svg-controls">
+            <button type="button" class="btn btn-sm" data-toggle-layer=".layer-chain">Catena principale</button>
+            <button type="button" class="btn btn-sm" data-toggle-layer=".layer-numbering">Numerazione IUPAC</button>
+            <button type="button" class="btn btn-sm" data-toggle-layer=".layer-substituents">Sostituenti</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-warning">
+        <div class="callout-title">⚠️ Errore Frequente da Evitare</div>
+        <div>Non confondere la <strong>regola dei locanti minimi</strong> con l'<strong>ordine alfabetico</strong>: la priorità assoluta va sempre alla serie numerica più bassa (es. <code>1,1,3</code> batte sempre <code>1,3,3</code> anche se il sostituente in posizione 3 viene prima nell'alfabeto). L'ordine alfabetico si usa per decidere la numerazione <em>solo in caso di parità</em> tra due serie identiche.</div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 2 -->
+    <section id="sec-2" class="lesson-section">
+      <h2>2. Tensione d'Anello e Geometria da C<sub>3</sub> a C<sub>6</sub></h2>
+      <p class="prose">Un carbonio tetraedrico sp<sup>3</sup> ha un angolo di legame ideale di <strong>109,5°</strong> e preferisce disposizioni sfalsate lungo i legami C–C. Quando gli atomi sono costretti in un ciclo, la molecola può accumulare <strong>tensione d'anello</strong> (misurata sperimentalmente tramite i calori di combustione per gruppo –CH<sub>2</sub>–), risultante da due contributi:</p>
+      <ul class="prose">
+        <li><strong>Tensione angolare (di Baeyer):</strong> deviazione degli angoli C–C–C rispetto al valore tetraedrico ottimale di 109,5°, che indebolisce la sovrapposizione frontale degli orbitali ibridi sp<sup>3</sup>.</li>
+        <li><strong>Tensione torsionale (di Pitzer):</strong> repulsione tra coppie di elettroni di legame C–H eclissati su carboni adiacenti.</li>
+      </ul>
+
+      <div class="svg-stage single-col">
+        <div class="svg-card">
+          <div class="svg-card-header">
+            <h3 class="svg-card-title">Figura 2 — Geometria, Angoli di Legame e Tensione d'Anello (C<sub>3</sub> → C<sub>6</sub>)</h3>
+            <button type="button" class="btn btn-sm" data-export-png="">📥 PNG 300 DPI</button>
+          </div>
+          <div class="svg-wrapper">
+            <svg id="fig-02-tensione-anello-c3-c6" class="chem-svg" viewBox="0 0 680 250" role="img" aria-label="Confronto geometrico ed energetico tra ciclopropano, ciclobutano, ciclopentano e cicloesano">
+              <defs>
+                <marker id="arrow-rxn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#111827"></path>
+                </marker>
+                <marker id="arrow-eq-top" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 5 L 9 5 L 5 1.5 z" fill="#111827"></path>
+                </marker>
+                <marker id="arrow-eq-bot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 5 L 9 5 L 5 8.5 z" fill="#111827"></path>
+                </marker>
+                <marker id="arrow-full" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"></path>
+                </marker>
+                <marker id="arrow-half" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M 0 5 L 9 5 L 4.5 1.5 z" fill="#DC2626"></path>
+                </marker>
+              </defs>
+
+              <g class="layer-chain" style="display:none;"></g>
+              <g class="layer-substituents" style="display:none;"></g>
+
+              <g class="layer-backbone">
+                <text x="95" y="34" fill="#111827" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Ciclopropano (C<tspan baseline-shift="sub" font-size="75%">3</tspan>H<tspan baseline-shift="sub" font-size="75%">6</tspan>)</text>
+                <polygon points="95.0,68.0 62.0,125.0 128.0,125.0" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"></polygon>
+                <text x="95" y="158" fill="#111827" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">Planare · Angolo 60°</text>
+                <text x="95" y="178" fill="#DC2626" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Tensione: 115 kJ/mol</text>
+                <text x="95" y="196" fill="#475569" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">(27,6 kcal/mol)</text>
+
+                <text x="260" y="34" fill="#111827" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Ciclobutano (C<tspan baseline-shift="sub" font-size="75%">4</tspan>H<tspan baseline-shift="sub" font-size="75%">8</tspan>)</text>
+                <polygon points="222.0,96.0 256.0,76.0 298.0,88.0 264.0,118.0" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"></polygon>
+                <text x="260" y="158" fill="#111827" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">Ripiegato (26°) · 88,5°</text>
+                <text x="260" y="178" fill="#D97706" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Tensione: 110 kJ/mol</text>
+                <text x="260" y="196" fill="#475569" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">(26,3 kcal/mol)</text>
+
+                <text x="425" y="34" fill="#111827" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Ciclopentano (C<tspan baseline-shift="sub" font-size="75%">5</tspan>H<tspan baseline-shift="sub" font-size="75%">10</tspan>)</text>
+                <polygon points="425.0,66.0 462.0,96.0 448.0,124.0 402.0,124.0 388.0,96.0" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"></polygon>
+                <text x="425" y="158" fill="#111827" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">A busta · ~105°</text>
+                <text x="425" y="178" fill="#2563EB" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Tensione: 27 kJ/mol</text>
+                <text x="425" y="196" fill="#475569" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">(6,5 kcal/mol)</text>
+
+                <text x="585" y="34" fill="#111827" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Cicloesano (C<tspan baseline-shift="sub" font-size="75%">6</tspan>H<tspan baseline-shift="sub" font-size="75%">12</tspan>)</text>
+                <polygon points="633.0,78.0 613.0,114.0 561.0,106.0 537.0,120.0 557.0,84.0 609.0,92.0" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"></polygon>
+                <text x="585" y="158" fill="#111827" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">A sedia · 111,4°</text>
+                <text x="585" y="178" fill="#16A34A" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Tensione: ~0 kJ/mol</text>
+                <text x="585" y="196" fill="#475569" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">(Privo di tensione)</text>
+              </g>
+
+              <g class="layer-numbering" style="display:none;"></g>
+              <g class="layer-stereo" style="display: none;">
+                <path d="M 95.0,68.0 Q 72.0,92.0 62.0,125.0" fill="none" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="3,3"></path>
+                <path d="M 95.0,68.0 Q 118.0,92.0 128.0,125.0" fill="none" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="3,3"></path>
+                <text x="95" y="114" fill="#DC2626" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle">60°</text>
+                <line x1="222.0" y1="96.0" x2="298.0" y2="88.0" stroke="#7C3AED" stroke-width="1.3" stroke-dasharray="3,3"></line>
+                <line x1="388.0" y1="96.0" x2="462.0" y2="96.0" stroke="#7C3AED" stroke-width="1.3" stroke-dasharray="3,3"></line>
+                <text x="585" y="102" fill="#16A34A" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle">111,4°</text>
+              </g>
+              <g class="layer-mechanism"></g>
+            </svg>
+          </div>
+          <div class="svg-controls">
+            <button type="button" class="btn btn-sm" data-toggle-layer=".layer-stereo">Evidenzia angoli e ripiegamenti</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-deep">
+        <div class="callout-title">🔬 Approfondimento — Perché il Ciclobutano e il Ciclopentano si Ripiegano?</div>
+        <div>Un pentagono regolare planare ha angoli interni di 108°, quasi perfetti per un carbonio sp<sup>3</sup>, ma avrebbe 10 coppie di idrogeni completamente eclissati (forte tensione torsionale). Piegando un atomo fuori dal piano (<strong>conformazione a busta</strong>), il ciclopentano riduce drasticamente la tensione torsionale al costo di una minima tensione angolare, abbassando l'energia totale a soli 27 kJ/mol. Nel ciclopropano, invece, i 3 carboni definiscono obbligatoriamente un piano unico e i legami C–C formano <em>legami a banana</em> piegati verso l'esterno.</div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 3 -->
+    <section id="sec-3" class="lesson-section">
+      <h2>3. Isomeria Configurazionale <em>cis/trans</em> nei Cicloalcani</h2>
+      <p class="prose">A differenza degli alcani a catena aperta, dove i legami semplici C–C ruotano liberamente di 360°, in un cicloalcano la chiusura dell'anello impedisce la rotazione completa attorno ai legami C–C dell'anello senza romperli. L'anello definisce quindi due facce distinte: una <strong>faccia superiore (SU, cuneo pieno)</strong> e una <strong>faccia inferiore (GIÙ, cuneo tratteggiato)</strong>.</p>
+
+      <div class="callout callout-def">
+        <div class="callout-title">📘 Definizione — Stereoisomeri Geometrici <em>cis</em> e <em>trans</em></div>
+        <div>Quando un cicloalcano porta due sostituenti su due diversi atomi di carbonio dell'anello, esistono due <strong>diastereomeri configurazionali</strong> non interconvertibili per semplice rotazione:
+          <ul style="margin:6px 0 0; padding-left:20px;">
+            <li><strong>Isomero <em>cis</em>:</strong> entrambi i sostituenti si trovano dalla <strong>stessa parte</strong> rispetto al piano medio dell'anello (entrambi SU oppure entrambi GIÙ).</li>
+            <li><strong>Isomero <em>trans</em>:</strong> i due sostituenti si trovano da <strong>parti opposte</strong> rispetto al piano medio dell'anello (uno SU e uno GIÙ).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="svg-stage single-col">
+        <div class="svg-card">
+          <div class="svg-card-header">
+            <h3 class="svg-card-title">Figura 3 — Stereoisomeri <em>cis/trans</em> vs Isomero Costituzionale (C<sub>5</sub>H<sub>10</sub>)</h3>
+            <button type="button" class="btn btn-sm" data-export-png="">📥 PNG 300 DPI</button>
+          </div>
+          <div class="svg-wrapper">
+            <svg id="fig-03-isomeria-cis-trans" class="chem-svg" viewBox="0 0 660 250" role="img" aria-label="Confronto tra stereoisomeri cis-1,2-dimetilciclopropano, trans-1,2-dimetilciclopropano e isomero costituzionale metilciclobutano">
+              <defs>
+                <marker id="arrow-rxn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#111827"></path>
+                </marker>
+                <marker id="arrow-eq-top" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 5 L 9 5 L 5 1.5 z" fill="#111827"></path>
+                </marker>
+                <marker id="arrow-eq-bot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 5 L 9 5 L 5 8.5 z" fill="#111827"></path>
+                </marker>
+                <marker id="arrow-full" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"></path>
+                </marker>
+                <marker id="arrow-half" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M 0 5 L 9 5 L 4.5 1.5 z" fill="#DC2626"></path>
+                </marker>
+              </defs>
+
+              <g class="layer-chain" style="display:none;"></g>
+              <g class="layer-substituents" style="display: none;">
+                <circle cx="52" cy="75" r="16" fill="#D97706" opacity="0.22"></circle>
+                <circle cx="168" cy="75" r="16" fill="#D97706" opacity="0.22"></circle>
+                <circle cx="272" cy="75" r="16" fill="#D97706" opacity="0.22"></circle>
+                <circle cx="392" cy="138" r="16" fill="#D97706" opacity="0.22"></circle>
+                <circle cx="614" cy="75" r="16" fill="#D97706" opacity="0.22"></circle>
+              </g>
+
+              <g class="layer-backbone">
+                <text x="110" y="34" fill="#2563EB" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Stereoisomero CIS</text>
+                <polygon points="110.0,148.0 86.0,108.0 134.0,108.0" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"></polygon>
+                <polygon points="86.0,108.0 64.0,87.0 70.0,81.0" fill="#111827"></polygon>
+                <text x="52" y="75" fill="#111827" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" dominant-baseline="central">H<tspan baseline-shift="sub" font-size="75%">3</tspan>C</text>
+                <polygon points="134.0,108.0 150.0,81.0 156.0,87.0" fill="#111827"></polygon>
+                <text x="168" y="75" fill="#111827" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" dominant-baseline="central">CH<tspan baseline-shift="sub" font-size="75%">3</tspan></text>
+                <text x="110" y="196" fill="#111827" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">cis-1,2-dimetilciclopropano</text>
+                <text x="110" y="214" fill="#475569" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">Entrambi SU (stessa faccia)</text>
+
+                <text x="330" y="34" fill="#7C3AED" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Stereoisomero TRANS</text>
+                <polygon points="330.0,148.0 306.0,108.0 354.0,108.0" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"></polygon>
+                <polygon points="306.0,108.0 284.0,87.0 290.0,81.0" fill="#111827"></polygon>
+                <text x="272" y="75" fill="#111827" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" dominant-baseline="central">H<tspan baseline-shift="sub" font-size="75%">3</tspan>C</text>
+                <g class="dash-bond" stroke="#111827" stroke-width="1.8" stroke-linecap="round">
+                  <line x1="358.0" y1="113.0" x2="360.0" y2="111.0"></line>
+                  <line x1="362.0" y1="119.0" x2="366.0" y2="115.0"></line>
+                  <line x1="366.0" y1="125.0" x2="372.0" y2="119.0"></line>
+                  <line x1="370.0" y1="131.0" x2="378.0" y2="123.0"></line>
+                </g>
+                <text x="392" y="138" fill="#111827" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" dominant-baseline="central">CH<tspan baseline-shift="sub" font-size="75%">3</tspan></text>
+                <text x="330" y="196" fill="#111827" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">trans-1,2-dimetilciclopropano</text>
+                <text x="330" y="214" fill="#475569" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">Uno SU, uno GIÙ (facce opposte)</text>
+
+                <line x1="455" y1="32" x2="455" y2="225" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5,5"></line>
+
+                <text x="560" y="34" fill="#D97706" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Isomero Costituzionale</text>
+                <polygon points="528.0,96.0 572.0,96.0 572.0,140.0 528.0,140.0" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"></polygon>
+                <line x1="572.0" y1="96.0" x2="594.0" y2="82.0" stroke="#111827" stroke-width="2.2" stroke-linecap="round"></line>
+                <text x="614" y="75" fill="#111827" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" dominant-baseline="central">CH<tspan baseline-shift="sub" font-size="75%">3</tspan></text>
+                <text x="560" y="196" fill="#111827" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">metilciclobutano (C<tspan baseline-shift="sub" font-size="75%">5</tspan>H<tspan baseline-shift="sub" font-size="75%">10</tspan>)</text>
+                <text x="560" y="214" fill="#475569" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">Diversa connettività degli atomi</text>
+              </g>
+
+              <g class="layer-numbering" style="display: none;">
+                <text x="86" y="124" fill="#4F46E5" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">1</text>
+                <text x="134" y="124" fill="#4F46E5" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">2</text>
+                <text x="110" y="162" fill="#4F46E5" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">3</text>
+                <text x="306" y="124" fill="#4F46E5" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">1</text>
+                <text x="354" y="124" fill="#4F46E5" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">2</text>
+                <text x="330" y="162" fill="#4F46E5" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">3</text>
+              </g>
+              <g class="layer-stereo" style="display: none;">
+                <text x="110" y="62" fill="#2563EB" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">SU · SU</text>
+                <text x="330" y="62" fill="#7C3AED" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">SU · GIÙ</text>
+              </g>
+              <g class="layer-mechanism"></g>
+            </svg>
+          </div>
+          <div class="svg-controls">
+            <button type="button" class="btn btn-sm" data-toggle-layer=".layer-numbering">Numerazione</button>
+            <button type="button" class="btn btn-sm" data-toggle-layer=".layer-substituents">Sostituenti</button>
+            <button type="button" class="btn btn-sm" data-toggle-layer=".layer-stereo">Relazione SU/GIÙ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 4 -->
+    <section id="sec-4" class="lesson-section">
+      <h2>4. Analisi Conformazionale del Cicloesano: Sedia, Barca e Inversione d'Anello</h2>
+      <p class="prose">Il <strong>cicloesano</strong> è il cicloalcano più stabile e diffuso in natura perché la sua <strong>conformazione a sedia</strong> azzera contemporaneamente la tensione angolare (angoli C–C–C di 111,4°, vicinissimi a 109,5°) e la tensione torsionale (tutti i legami C–H su carboni adiacenti sono perfettamente sfalsati).</p>
+
+      <div class="callout callout-rule">
+        <div class="callout-title">📐 Regola Geometrica — Come Disegnare la Sedia, gli Assiali (a) e gli Equatoriali (e)</div>
+        <div>
+          <ul style="margin:6px 0 0; padding-left:20px;">
+            <li><strong>Scheletro a sedia:</strong> è un esagono prospettico formato da <strong>tre coppie di lati opposti paralleli</strong>. Tre vertici puntano verso l'alto (C1, C3, C5) e tre puntano verso il basso (C2, C4, C6).</li>
+            <li><strong>6 Legami Assiali (a):</strong> sono tutti perfettamente <strong>verticali</strong>, paralleli all'asse molecolare. Sui carboni che puntano in alto vanno <strong>SU</strong> (C1↑, C3↑, C5↑); sui carboni che puntano in basso vanno <strong>GIÙ</strong> (C2↓, C4↓, C6↓).</li>
+            <li><strong>6 Legami Equatoriali (e):</strong> si estendono lungo la fascia esterna; su ogni carbonio il legame equatoriale è sempre <strong>parallelo ai due lati C–C dell'anello distanti due posizioni</strong> (ad esempio, su C1 è parallelo ai legami C2–C3 e C5–C6).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="svg-stage">
+        <!-- Card 4 -->
+        <div class="svg-card">
+          <div class="svg-card-header">
+            <h3 class="svg-card-title">Figura 4 — Legami Assiali (a) ed Equatoriali (e)</h3>
+            <button type="button" class="btn btn-sm" data-export-png="">📥 PNG 300 DPI</button>
+          </div>
+          <div class="svg-wrapper">
+            <svg id="fig-04-cicloesano-sedia-assiale-equatoriale" class="chem-svg" viewBox="0 0 640 280" role="img" aria-label="Conformazione a sedia del cicloesano con 6 legami assiali verticali in rosso alternati su e giù e 6 legami equatoriali obliqui in blu paralleli ai lati opposti dell'esagono">
+              <defs>
+                <marker id="arrow-rxn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#111827"></path>
+                </marker>
+                <marker id="arrow-eq-top" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 5 L 9 5 L 5 1.5 z" fill="#111827"></path>
+                </marker>
+                <marker id="arrow-eq-bot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 5 L 9 5 L 5 8.5 z" fill="#111827"></path>
+                </marker>
+                <marker id="arrow-full" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"></path>
+                </marker>
+                <marker id="arrow-half" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M 0 5 L 9 5 L 4.5 1.5 z" fill="#DC2626"></path>
+                </marker>
+              </defs>
+
+              <g class="layer-chain" style="display:none;"></g>
+              <g class="layer-substituents" style="display:none;"></g>
+
+              <g class="layer-backbone">
+                <text x="235" y="34" fill="#111827" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Cicloesano a sedia: 6 assiali (a) + 6 equatoriali (e)</text>
+
+                <polygon points="305,114 276,166 200,154 165,175 194,123 270,135" fill="none" stroke="#111827" stroke-width="2.6" stroke-linejoin="round"></polygon>
+
+                <line x1="305" y1="114" x2="305" y2="74" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"></line>
+                <text x="305" y="59" fill="#DC2626" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">H (a)</text>
+                <line x1="276" y1="166" x2="276" y2="206" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"></line>
+                <text x="276" y="221" fill="#DC2626" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">H (a)</text>
+                <line x1="200" y1="154" x2="200" y2="114" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"></line>
+                <text x="200" y="99" fill="#DC2626" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">H (a)</text>
+                <line x1="165" y1="175" x2="165" y2="215" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"></line>
+                <text x="165" y="230" fill="#DC2626" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">H (a)</text>
+                <line x1="194" y1="123" x2="194" y2="83" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"></line>
+                <text x="194" y="68" fill="#DC2626" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">H (a)</text>
+                <line x1="270" y1="135" x2="270" y2="175" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"></line>
+                <text x="270" y="190" fill="#DC2626" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">H (a)</text>
+
+                <line x1="305" y1="114" x2="345" y2="120" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"></line>
+                <text x="366" y="123" fill="#2563EB" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">H (e)</text>
+                <line x1="276" y1="166" x2="310" y2="146" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"></line>
+                <text x="331" y="137" fill="#2563EB" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">H (e)</text>
+                <line x1="200" y1="154" x2="180" y2="189" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"></line>
+                <text x="171" y="204" fill="#2563EB" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">H (e)</text>
+                <line x1="165" y1="175" x2="125" y2="169" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"></line>
+                <text x="104" y="166" fill="#2563EB" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">H (e)</text>
+                <line x1="194" y1="123" x2="160" y2="143" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"></line>
+                <text x="139" y="152" fill="#2563EB" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">H (e)</text>
+                <line x1="270" y1="135" x2="290" y2="100" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"></line>
+                <text x="299" y="85" fill="#2563EB" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">H (e)</text>
+
+                <line x1="420" y1="52" x2="420" y2="236" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,4"></line>
+                <text x="438" y="75" fill="#DC2626" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">● Legami Assiali (a)</text>
+                <text x="438" y="94" fill="#334155" font-family="system-ui, sans-serif" font-size="11.5">Verticali, alternati:</text>
+                <text x="438" y="111" fill="#334155" font-family="system-ui, sans-serif" font-size="11.5">C1↑ C2↓ C3↑ C4↓ C5↑ C6↓</text>
+
+                <text x="438" y="148" fill="#2563EB" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">● Legami Equatoriali (e)</text>
+                <text x="438" y="167" fill="#334155" font-family="system-ui, sans-serif" font-size="11.5">Lungo la fascia esterna,</text>
+                <text x="438" y="184" fill="#334155" font-family="system-ui, sans-serif" font-size="11.5">paralleli ai due lati C–C</text>
+                <text x="438" y="201" fill="#334155" font-family="system-ui, sans-serif" font-size="11.5">distanti due posizioni.</text>
+              </g>
+
+              <g class="layer-numbering" style="display: none;">
+                <text x="313" y="106" fill="#4F46E5" font-family="system-ui, sans-serif" font-size="11" font-weight="700">C1</text>
+                <text x="285" y="177" fill="#4F46E5" font-family="system-ui, sans-serif" font-size="11" font-weight="700">C2</text>
+                <text x="205" y="168" fill="#4F46E5" font-family="system-ui, sans-serif" font-size="11" font-weight="700">C3</text>
+                <text x="150" y="185" fill="#4F46E5" font-family="system-ui, sans-serif" font-size="11" font-weight="700">C4</text>
+                <text x="180" y="115" fill="#4F46E5" font-family="system-ui, sans-serif" font-size="11" font-weight="700">C5</text>
+                <text x="260" y="126" fill="#4F46E5" font-family="system-ui, sans-serif" font-size="11" font-weight="700">C6</text>
+              </g>
+
+              <g class="layer-stereo" style="display: none;">
+                <line x1="235" y1="45" x2="235" y2="240" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="5,4"></line>
+                <text x="235" y="253" fill="#7C3AED" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Asse molecolare principale</text>
+              </g>
+              <g class="layer-mechanism"></g>
+            </svg>
+          </div>
+          <div class="svg-controls">
+            <button type="button" class="btn btn-sm" data-toggle-layer=".layer-numbering">Numeri C1–C6</button>
+            <button type="button" class="btn btn-sm" data-toggle-layer=".layer-stereo">Asse molecolare</button>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="svg-card">
+          <div class="svg-card-header">
+            <h3 class="svg-card-title">Figura 5 — Profilo Energetico del Ring Flip</h3>
+            <button type="button" class="btn btn-sm" data-export-png="">📥 PNG 300 DPI</button>
+          </div>
+          <div class="svg-wrapper">
+            <svg id="fig-05-profilo-energetico-conformazioni-cicloesano" class="chem-svg" viewBox="0 0 660 280" role="img" aria-label="Diagramma energia potenziale contro coordinata conformazionale del cicloesano: sedia 0 kJ/mol, semisedia 45,2 kJ/mol, barca-twist 23,0 kJ/mol, barca 28,9 kJ/mol">
+              <defs>
+                <marker id="arrow-rxn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#111827"></path>
+                </marker>
+                <marker id="arrow-eq-top" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 5 L 9 5 L 5 1.5 z" fill="#111827"></path>
+                </marker>
+                <marker id="arrow-eq-bot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 5 L 9 5 L 5 8.5 z" fill="#111827"></path>
+                </marker>
+                <marker id="arrow-full" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"></path>
+                </marker>
+                <marker id="arrow-half" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M 0 5 L 9 5 L 4.5 1.5 z" fill="#DC2626"></path>
+                </marker>
+              </defs>
+
+              <g class="layer-chain" style="display:none;"></g>
+              <g class="layer-substituents" style="display:none;"></g>
+
+              <g class="layer-backbone">
+                <line x1="65" y1="225" x2="615" y2="225" stroke="#111827" stroke-width="2" marker-end="url(#arrow-rxn)"></line>
+                <line x1="65" y1="225" x2="65" y2="38" stroke="#111827" stroke-width="2" marker-end="url(#arrow-rxn)"></line>
+                <text x="45" y="130" fill="#111827" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" transform="rotate(-90 45 130)">Energia Potenziale (kJ/mol)</text>
+                <text x="340" y="248" fill="#111827" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Coordinata di inversione conformazionale (Ring Flip)</text>
+
+                <line x1="72" y1="195" x2="590" y2="195" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"></line>
+
+                <path d="M 90,175 Q 112,195 130,195 C 165,195 182,62 215,62 C 242,62 258,136 285,136 C 308,136 322,118 340,118 C 358,118 372,136 395,136 C 422,136 438,62 465,62 C 498,62 515,195 550,195 Q 568,195 590,175" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round"></path>
+
+                <text x="130" y="213" fill="#16A34A" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Sedia 1 (0 kJ/mol)</text>
+                <text x="215" y="42" fill="#DC2626" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Semisedia (TS)</text>
+                <text x="215" y="55" fill="#DC2626" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">+45,2 kJ/mol</text>
+                <text x="275" y="155" fill="#2563EB" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Barca-twist</text>
+                <text x="275" y="168" fill="#2563EB" font-family="system-ui, sans-serif" font-size="10.5" text-anchor="middle">+23,0 kJ/mol</text>
+                <text x="340" y="96" fill="#D97706" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Barca (TS)</text>
+                <text x="340" y="109" fill="#D97706" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">+28,9 kJ/mol</text>
+                <text x="405" y="155" fill="#2563EB" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Barca-twist</text>
+                <text x="405" y="168" fill="#2563EB" font-family="system-ui, sans-serif" font-size="10.5" text-anchor="middle">+23,0 kJ/mol</text>
+                <text x="465" y="42" fill="#DC2626" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Semisedia (TS)</text>
+                <text x="465" y="55" fill="#DC2626" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">+45,2 kJ/mol</text>
+                <text x="550" y="213" fill="#16A34A" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Sedia 2 (0 kJ/mol)</text>
+              </g>
+
+              <g class="layer-numbering" style="display:none;"></g>
+              <g class="layer-stereo" style="display: none;">
+                <line x1="215" y1="66" x2="215" y2="191" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="3,3" marker-start="url(#arrow-rxn)" marker-end="url(#arrow-rxn)"></line>
+                <text x="172" y="132" fill="#DC2626" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Ea = 45,2 kJ/mol</text>
+                <text x="172" y="145" fill="#475569" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle">(10,8 kcal/mol)</text>
+              </g>
+              <g class="layer-mechanism"></g>
+            </svg>
+          </div>
+          <div class="svg-controls">
+            <button type="button" class="btn btn-sm active" data-toggle-layer=".layer-stereo">Barriera di attivazione E<sub>a</sub></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-example">
+        <div class="callout-title">🧪 Esempio Guidato — Cosa Succede Durante l'Inversione d'Anello (Ring Flip)?</div>
+        <div>A temperatura ambiente (25 °C), le due conformazioni a sedia si interconvertono circa <strong>10<sup>5</sup> volte al secondo</strong> (barriera E<sub>a</sub> = 45,2 kJ/mol). Durante il <em>ring flip</em>:
+          <ul style="margin:6px 0 0; padding-left:20px;">
+            <li>Tutti i 6 legami che erano <strong>assiali diventano equatoriali</strong>, e tutti i 6 che erano <strong>equatoriali diventano assiali</strong>.</li>
+            <li>La direzione verticale rispetto al piano medio dell'anello <strong>NON cambia mai</strong>: un legame che puntava <strong>SU</strong> resta <strong>SU</strong>; un legame che puntava <strong>GIÙ</strong> resta <strong>GIÙ</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 5 -->
+    <section id="sec-5" class="lesson-section">
+      <h2>5. Cicloesani Monosostituiti e Disostituiti: Interazioni 1,3-Diassiali</h2>
+      <p class="prose">Nel cicloesano non sostituito le due sedie hanno la stessa energia. Quando invece è presente un sostituente alchilico (come nel <strong>metilcicloesano</strong>), le due sedie non sono più equivalenti: nella conformazione in cui il metile è <strong>assiale</strong>, esso si trova molto vicino agli altri due idrogeni assiali posti sulla stessa faccia dell'anello (posizioni 3 e 5), generando una repulsione sterica detta <strong>interazione 1,3-diassiale</strong>.</p>
+
+      <div class="svg-stage single-col">
+        <div class="svg-card">
+          <div class="svg-card-header">
+            <h3 class="svg-card-title">Figura 6 — Equilibrio Conformazionale del Metilcicloesano (Sedia 1 ⇌ Sedia Speculare 2)</h3>
+            <button type="button" class="btn btn-sm" data-export-png="">📥 PNG 300 DPI</button>
+          </div>
+          <div class="svg-wrapper">
+            <svg id="fig-06-metilcicloesano-interazioni-1-3-diassiali" class="chem-svg" viewBox="0 0 660 275" role="img" aria-label="Equilibrio conformazionale del metilcicloesano per inversione d'anello tra sedia con metile equatoriale a sinistra (95%) e sedia speculare con metile assiale a destra (5%) con repulsioni steriche 1,3-diassiali">
+              <defs>
+                <marker id="arrow-rxn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#111827"></path>
+                </marker>
+                <marker id="arrow-eq-top" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 5 L 9 5 L 5 1.5 z" fill="#111827"></path>
+                </marker>
+                <marker id="arrow-eq-bot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 5 L 9 5 L 5 8.5 z" fill="#111827"></path>
+                </marker>
+                <marker id="arrow-full" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"></path>
+                </marker>
+                <marker id="arrow-half" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M 0 5 L 9 5 L 4.5 1.5 z" fill="#DC2626"></path>
+                </marker>
+              </defs>
+
+              <g class="layer-chain" style="display:none;"></g>
+              <g class="layer-substituents" style="display: none;">
+                <circle cx="258" cy="131" r="18" fill="#D97706" opacity="0.22"></circle>
+                <circle cx="436" cy="67" r="18" fill="#D97706" opacity="0.22"></circle>
+              </g>
+
+              <g class="layer-backbone">
+                <text x="145" y="34" fill="#16A34A" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">✓ Metile EQUATORIALE (95%)</text>
+                <polygon points="200,121 173,169 103,158 70,177 97,129 167,140" fill="none" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"></polygon>
+                <line x1="200" y1="121" x2="236" y2="127" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"></line>
+                <text x="258" y="131" fill="#2563EB" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">CH<tspan baseline-shift="sub" font-size="75%">3</tspan></text>
+                <line x1="200" y1="121" x2="200" y2="85" stroke="#111827" stroke-width="1.8" stroke-linecap="round"></line>
+                <text x="200" y="70" fill="#111827" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" dominant-baseline="central">H</text>
+
+                <text x="145" y="218" fill="#16A34A" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Nessuna repulsione 1,3-diassiale</text>
+                <text x="145" y="236" fill="#475569" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">ΔG° = 0 kJ/mol (Più stabile)</text>
+
+                <line x1="365" y1="138" x2="305" y2="138" stroke="#111827" stroke-width="2.2" marker-end="url(#arrow-eq-top)"></line>
+                <line x1="322" y1="146" x2="352" y2="146" stroke="#111827" stroke-width="1.6" marker-end="url(#arrow-eq-bot)"></line>
+                <text x="335" y="122" fill="#111827" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Ring flip</text>
+
+                <text x="515" y="34" fill="#DC2626" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">✗ Metile ASSIALE (5%)</text>
+                <polygon points="436,121 463,169 533,158 566,177 539,129 469,140" fill="none" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"></polygon>
+
+                <line x1="436" y1="121" x2="436" y2="83" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"></line>
+                <text x="436" y="67" fill="#DC2626" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">CH<tspan baseline-shift="sub" font-size="75%">3</tspan></text>
+                <line x1="436" y1="121" x2="402" y2="127" stroke="#111827" stroke-width="1.8" stroke-linecap="round"></line>
+                <text x="387" y="129" fill="#111827" font-family="system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle" dominant-baseline="central">H</text>
+
+                <line x1="533" y1="158" x2="533" y2="120" stroke="#111827" stroke-width="1.8" stroke-linecap="round"></line>
+                <text x="533" y="105" fill="#111827" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" dominant-baseline="central">H</text>
+                <line x1="539" y1="129" x2="539" y2="91" stroke="#111827" stroke-width="1.8" stroke-linecap="round"></line>
+                <text x="539" y="76" fill="#111827" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" dominant-baseline="central">H</text>
+
+                <text x="515" y="218" fill="#DC2626" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">2 interazioni 1,3-diassiali</text>
+                <text x="515" y="236" fill="#DC2626" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">+7,1 kJ/mol (+1,7 kcal/mol)</text>
+              </g>
+
+              <g class="layer-numbering" style="display:none;">
+                <text x="208" y="112" fill="#4F46E5" font-family="system-ui, sans-serif" font-size="11" font-weight="700">C1</text>
+                <text x="424" y="112" fill="#4F46E5" font-family="system-ui, sans-serif" font-size="11" font-weight="700">C1</text>
+                <text x="543" y="168" fill="#4F46E5" font-family="system-ui, sans-serif" font-size="11" font-weight="700">C3</text>
+                <text x="550" y="133" fill="#4F46E5" font-family="system-ui, sans-serif" font-size="11" font-weight="700">C5</text>
+              </g>
+
+              <g class="layer-stereo" style="display: none;">
+                <text x="488" y="54" fill="#DC2626" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle">Repulsioni 1,3-diassiali</text>
+              </g>
+
+              <g class="layer-mechanism">
+                <path d="M 454,68 Q 492,62 524,74" fill="none" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="3,3"></path>
+                <path d="M 454,75 Q 492,86 520,101" fill="none" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="3,3"></path>
+              </g>
+            </svg>
+          </div>
+          <div class="svg-controls">
+            <button type="button" class="btn btn-sm" data-toggle-layer=".layer-numbering">Carboni C1, C3, C5</button>
+            <button type="button" class="btn btn-sm" data-toggle-layer=".layer-substituents">Evidenzia –CH<sub>3</sub></button>
+            <button type="button" class="btn btn-sm" data-toggle-layer=".layer-stereo">Etichetta repulsioni</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="prose">Più voluminoso è il sostituente, maggiore è la penalità energetica della posizione assiale (valori <em>A</em>): per il gruppo <strong>terz-butile</strong> (–C(CH<sub>3</sub>)<sub>3</sub>), la repulsione 1,3-diassiale sale a circa <strong>20,5 kJ/mol (4,9 kcal/mol)</strong>, bloccando di fatto il sostituente nella posizione equatoriale (&gt; 99,9%).</p>
+
+      <div class="chem-table-wrap">
+        <table class="chem-table">
+          <thead>
+            <tr>
+              <th>Posizione Sostituenti</th>
+              <th>Isomero</th>
+              <th>Conformazioni a Sedia Possibili</th>
+              <th>Conformero Più Stabile</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1,2-disostituito</strong></td>
+              <td><em>cis</em><br><em>trans</em></td>
+              <td>(a, e) ⇌ (e, a)<br>(e, e) ⇌ (a, a)</td>
+              <td>Equivalenti (se gruppi uguali)<br><strong>(e, e)</strong> diequatoriale</td>
+            </tr>
+            <tr>
+              <td><strong>1,3-disostituito</strong></td>
+              <td><em>cis</em><br><em>trans</em></td>
+              <td>(e, e) ⇌ (a, a)<br>(a, e) ⇌ (e, a)</td>
+              <td><strong>(e, e)</strong> diequatoriale<br>Equivalenti (se gruppi uguali)</td>
+            </tr>
+            <tr>
+              <td><strong>1,4-disostituito</strong></td>
+              <td><em>cis</em><br><em>trans</em></td>
+              <td>(a, e) ⇌ (e, a)<br>(e, e) ⇌ (a, a)</td>
+              <td>Equivalenti (se gruppi uguali)<br><strong>(e, e)</strong> diequatoriale</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEZIONE 6 -->
+    <section id="sec-6" class="lesson-section">
+      <h2>6. Verifica Interattiva delle Competenze</h2>
+      <p class="prose">Metti alla prova la tua comprensione prima della verifica scritta. Seleziona un'opzione per ogni quesito e clicca su <strong>Verifica risposta</strong> per leggere la spiegazione.</p>
+
+      <div class="quiz-item">
+        <p class="quiz-question">1. Qual è il nome IUPAC corretto di un anello ciclopentanico che porta un gruppo bromo sul C1, un gruppo etile sul C2 e un gruppo metile sul C4?</p>
+        <div class="quiz-options">
+          <label class="quiz-option">
+            <input type="radio" name="q1" data-correct="true" data-feedback="Esatto! La serie 1,2,4 è la più bassa possibile e, in caso di parità con 2,1,4, il bromo ('b-') ha la precedenza alfabetica sull'etile ('e-').">
+            <span>1-bromo-2-etil-4-metilciclopentano</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q1" data-correct="false" data-feedback="Non corretto: questa numerazione (1,3,4) non rispetta la regola della serie di locanti più bassa (1,2,4).">
+            <span>1-bromo-4-etil-3-metilciclopentano</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q1" data-correct="false" data-feedback="Non corretto: i sostituenti nel nome vanno sempre elencati in ordine alfabetico (bromo, etil, metil), non in ordine di numerazione.">
+            <span>1-bromo-4-metil-2-etilciclopentano</span>
+          </label>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm quiz-check-btn" style="margin-top:10px;">Verifica risposta</button>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-item">
+        <p class="quiz-question">2. Perché il ciclopropano (115 kJ/mol) e il ciclobutano (110 kJ/mol) hanno valori di tensione d'anello quasi identici nonostante il ciclobutano abbia angoli di legame molto più ampi (88,5° contro 60°)?</p>
+        <div class="quiz-options">
+          <label class="quiz-option">
+            <input type="radio" name="q2" data-correct="false" data-feedback="Non corretto: il ciclobutano si ripiega di circa 26° proprio per ridurre l'eclissamento, non è planare.">
+            <span>Perché il ciclobutano è perfettamente planare e ha angoli di 90°.</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q2" data-correct="true" data-feedback="Esatto! Il ciclobutano ha meno tensione angolare del ciclopropano, ma possiede 8 legami C–H (contro 6) che generano una forte tensione torsionale residua anche nella forma ripiegata.">
+            <span>Perché il ciclobutano ha 4 gruppi –CH<sub>2</sub>– (8 legami C–H) con elevata tensione torsionale che compensa la minore tensione angolare.</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q2" data-correct="false" data-feedback="Non corretto: tutti i carboni dei cicloalcani sono ibridati sp3.">
+            <span>Perché nel ciclopropano i carboni sono ibridati sp<sup>2</sup>.</span>
+          </label>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm quiz-check-btn" style="margin-top:10px;">Verifica risposta</button>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-item">
+        <p class="quiz-question">3. Nel <em>cis</em>-1-terz-butil-3-metilcicloesano, qual è la conformazione a sedia nettamente predominante all'equilibrio?</p>
+        <div class="quiz-options">
+          <label class="quiz-option">
+            <input type="radio" name="q3" data-correct="true" data-feedback="Esatto! Nelle posizioni 1,3, l'isomero cis ha entrambi i sostituenti dalla stessa faccia dell'anello (entrambi SU o entrambi GIÙ), permettendo la conformazione (equatoriale, equatoriale) priva di interazioni 1,3-diassiali.">
+            <span>La conformazione in cui sia il gruppo terz-butile sia il gruppo metile sono in posizione equatoriale (e, e).</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q3" data-correct="false" data-feedback="Non corretto: nei derivati 1,3-disostituiti è l'isomero trans ad avere un gruppo assiale e uno equatoriale, mentre il cis è (e, e) oppure (a, a).">
+            <span>La conformazione in cui il terz-butile è equatoriale e il metile è assiale (e, a).</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q3" data-correct="false" data-feedback="Non corretto: la conformazione (a, a) avrebbe un'energia proibitiva (&gt; 27 kJ/mol di repulsione sterica).">
+            <span>La conformazione in cui entrambi i gruppi sono assiali (a, a).</span>
+          </label>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm quiz-check-btn" style="margin-top:10px;">Verifica risposta</button>
+        <div class="quiz-feedback"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DOCK ORIZZONTALE STUDIO EDITOR SVG (SOLO DOCENTE) -->
+  
+
+  <!-- SCRIPT RUNTIME STUDENTI (MANTENUTO ANCHE NELL'EXPORT STUDENTI) -->
+  <script id="student-runtime">
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-toggle-layer]');
+      if (!btn) return;
+      const card = btn.closest('.svg-card');
+      const layerSelector = btn.getAttribute('data-toggle-layer');
+      const layer = card ? card.querySelector(layerSelector) : null;
+      if (!layer) return;
+      const isHidden = layer.style.display === 'none' || getComputedStyle(layer).display === 'none';
+      layer.style.display = isHidden ? 'inline' : 'none';
+      btn.classList.toggle('active', isHidden);
+    });
+
+    document.addEventListener('click', (e) => {
+      const checkBtn = e.target.closest('.quiz-check-btn');
+      if (!checkBtn) return;
+      const item = checkBtn.closest('.quiz-item');
+      const selected = item.querySelector('input[type="radio"]:checked');
+      const fb = item.querySelector('.quiz-feedback');
+      if (!selected) {
+        fb.className = 'quiz-feedback wrong';
+        fb.textContent = 'Seleziona una risposta prima di verificare.';
+        return;
+      }
+      const isOk = selected.getAttribute('data-correct') === 'true';
+      fb.className = 'quiz-feedback ' + (isOk ? 'correct' : 'wrong');
+      fb.innerHTML = selected.getAttribute('data-feedback') || (isOk ? 'Corretto!' : 'Risposta non corretta, riprova.');
+    });
+
+    document.addEventListener('click', (e) => {
+      const pngBtn = e.target.closest('[data-export-png]');
+      if (!pngBtn) return;
+      const card = pngBtn.closest('.svg-card');
+      const svg = card.querySelector('svg.chem-svg');
+      if (!svg) return;
+      const clone = svg.cloneNode(true);
+      const vb = svg.viewBox.baseVal;
+      const w = (vb && vb.width) ? vb.width : 420;
+      const h = (vb && vb.height) ? vb.height : 220;
+      const scale = 3;
+      clone.setAttribute('width', w * scale);
+      clone.setAttribute('height', h * scale);
+      const xml = new XMLSerializer().serializeToString(clone);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = w * scale;
+        canvas.height = h * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+        const a = document.createElement('a');
+        a.download = (svg.id || 'molecola') + '.png';
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+      };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+    });
+  </script>
+
+  <!-- SCRIPT STUDIO EDITOR DOCENTE (RIMOSSO AUTOMATICAMENTE NELL'EXPORT STUDENTI) -->
+  
+
+</body></html>
